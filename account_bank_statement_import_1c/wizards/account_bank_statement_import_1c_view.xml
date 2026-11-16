@@ -1,19 +1,21 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <!--
     Copyright ArtLineStudio Ltd, 2019 (<https://artline-erp.ru>)
     @author George Yanguzov <info@artline-erp.ru>
-    License LGPL-3.0 or later (<http://www.gnu.org/licenses/lgpl>).
+    License AGPL-3.0 or later (<http://www.gnu.org/licenses/agpl>).
 -->
 <odoo>
-
-    <record id="account_bank_statement_import_view" model="ir.ui.view">
-        <field name="model">account.bank.statement.import</field>
-        <field name="inherit_id" ref="account_bank_statement_import.account_bank_statement_import_view"/>
+    <record id="account_statement_import_1c_form" model="ir.ui.view">
+        <field name="name">account.statement.import.1c.form</field>
+        <field name="model">account.statement.import</field>
+        <field
+            name="inherit_id"
+            ref="account_statement_import_file.account_statement_import_form"
+        />
         <field name="arch" type="xml">
             <xpath expr="//ul[@id='statement_format']" position="inside">
-                <li>1C(kl_to_1c.txt)</li>
+                <li>1C (kl_to_1c.txt)</li>
             </xpath>
         </field>
     </record>
-
 </odoo>
