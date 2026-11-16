@@ -4,25 +4,25 @@
 # License AGPL-3.0 or later (<http://www.gnu.org/licenses/agpl>).
 
 {
-    'name': 'Bank Statement Import 1C',
-    'category': 'Accounting',
-    'version': '11.0.1.1.2',
-    'author': 'ArtLine',
-    'website': 'https://artline-erp.ru/modul-import-vypisok-1c',
-    'depends': [
-        'account_bank_statement_import',
-        'account_invoicing',
+    "name": "Bank Statement Import 1C",
+    "version": "19.0.1.0.0",
+    "category": "Accounting",
+    "summary": "Import bank statements in 1C Client-Bank format (VTB, Sber, etc.)",
+    "author": "ArtLine",
+    "website": "https://artline-erp.ru/",
+    "depends": [
+        "account_statement_import_file",
     ],
-    'data': [
-        'wizards/account_bank_statement_import_1c_view.xml',
+    "data": [
+        "wizards/account_bank_statement_import_1c_view.xml",
     ],
     "images": [
-        'static/description/banner.png'
+        "static/description/banner.png",
     ],
     "contributors": [
         "ArtLine <info@artline-erp.ru>",
     ],
-    'installable': True,
-    'license': 'AGPL-3',
-    'support': 'info@artline-erp.ru',
+    "installable": True,
+    "license": "AGPL-3",
+    "support": "info@artline-erp.ru",
 }
