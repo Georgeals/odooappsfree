@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_website_changes_list" model="ir.ui.view">
+        <field name="name">website.changes.saver.list</field>
+        <field name="model">website.changes.saver</field>
+        <field name="arch" type="xml">
+            <list string="Changes" create="false" default_order="page_update_date desc">
+                <field name="page_update_date"/>
+                <field name="page_update_uid" widget="many2one_avatar_user"/>
+                <field name="page_id"/>
+                <field name="view_id"/>
+                <button name="action_restore" type="object" string="Restore"
+                        confirm="Are you sure you want to restore this version? Current page content will be replaced."
+                        class="btn-secondary"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_website_changes_form" model="ir.ui.view">
+        <field name="name">website.changes.saver.form</field>
+        <field name="model">website.changes.saver</field>
+        <field name="arch" type="xml">
+            <form string="Change Details" create="false">
+                <header>
+                    <button name="action_restore" type="object" string="Restore Version"
+                            class="btn-primary"
+                            confirm="Are you sure you want to restore this version? Current page content will be replaced."/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="page_id"/>
+                            <field name="view_id"/>
+                        </group>
+                        <group>
+                            <field name="page_update_date"/>
+                            <field name="page_update_uid"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Arch Data" name="arch_data">
+                            <field name="saved_data" widget="code" options="{'mode': 'xml'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_website_changes_search" model="ir.ui.view">
+        <field name="name">website.changes.saver.search</field>
+        <field name="model">website.changes.saver</field>
+        <field name="arch" type="xml">
+            <search string="Search Changes">
+                <field name="page_id"/>
+                <field name="view_id"/>
+                <field name="page_update_uid"/>
+                <separator/>
+                <filter string="Group by Page" name="group_by_page" context="{'group_by': 'page_id'}"/>
+                <filter string="Group by User" name="group_by_user" context="{'group_by': 'page_update_uid'}"/>
+                <filter string="Group by Date" name="group_by_date" context="{'group_by': 'page_update_date'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>
