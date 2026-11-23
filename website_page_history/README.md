@@ -16,7 +16,7 @@ The module saves all changes made through the website editor and provides an int
 3. You will see all website pages with the number of changes made and a **Changes** button to open the history list.
 4. From the changes list or form, view the saved XML architecture and click **Restore** to roll back to any previous state.
 
-## Contributors
+Contributors
 
-- ArtLine <george@artlinespb.ru>
-- Website: https://artlinespb.ru/
+ - ArtLine, maksimov@artline-erp.ru
+
