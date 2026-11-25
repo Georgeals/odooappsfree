@@ -29,4 +29,11 @@
             </xpath>
         </field>
     </record>
+
+    <!-- Restore History menu item in Website frontend (under Site -> This page) -->
+    <menuitem id="menu_restore_history"
+        parent="website.menu_current_page"
+        sequence="25"
+        name="Restore History"
+        action="website.website_preview"/>
 </odoo>

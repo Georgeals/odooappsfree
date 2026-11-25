@@ -19,6 +19,20 @@ The module saves all changes made through the website editor and allows viewing 
         'views/website_pages_views.xml',
         'views/website_changes_view.xml',
     ],
+    'assets': {
+        'website.assets_editor': [
+            'website_page_history/static/src/components/history_dialog/history_dialog.scss',
+            'website_page_history/static/src/components/history_dialog/history_dialog.xml',
+            'website_page_history/static/src/components/history_dialog/history_dialog.js',
+            'website_page_history/static/src/services/website_custom_menus.js',
+        ],
+        'web.assets_backend': [
+            'website_page_history/static/src/components/history_dialog/history_dialog.scss',
+            'website_page_history/static/src/components/history_dialog/history_dialog.xml',
+            'website_page_history/static/src/components/history_dialog/history_dialog.js',
+            'website_page_history/static/src/services/website_custom_menus.js',
+        ],
+    },
     'images': [
         'static/description/icon.png',
     ],
