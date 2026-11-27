@@ -61,3 +61,48 @@ class TestWebsitePageHistory(TransactionCase):
         self.assertEqual(action['res_model'], 'website.changes.saver')
         self.assertEqual(action['type'], 'ir.actions.act_window')
         self.assertIn(('page_id', '=', self.page.id), action['domain'])
+
+    def test_frontend_history_api(self):
+        """Test get_page_history_data_for_frontend and get_page_history_revision_details."""
+        # Create two versions
+        self.view.save('<p id="test_p">First Edit</p>', xpath="//p[@id='test_p']")
+        first_change = self.page.changes_ids[0]
+
+        self.view.save('<p id="test_p">Second Edit</p>', xpath="//p[@id='test_p']")
+        second_change = self.page.changes_ids[0]
+
+        # 1. Fetch frontend history by main_object
+        data = self.env['website.page'].get_page_history_data_for_frontend(
+            website_id=self.website.id,
+            main_object_model='website.page',
+            main_object_id=self.page.id,
+        )
+        self.assertEqual(data['page_id'], self.page.id)
+        self.assertEqual(data['page_name'], self.page.name)
+        self.assertTrue(len(data['revisions']) >= 2)
+        rev_ids = [r['revision_id'] for r in data['revisions']]
+        self.assertIn(first_change.id, rev_ids)
+        self.assertIn(second_change.id, rev_ids)
+
+        # 2. Fetch by path
+        data_by_path = self.env['website.page'].get_page_history_data_for_frontend(
+            website_id=self.website.id,
+            path='/test-history-page',
+        )
+        self.assertEqual(data_by_path['page_id'], self.page.id)
+
+        # 3. Revision details & comparison
+        details = self.page.get_page_history_revision_details(first_change.id)
+        self.assertEqual(details['revision_id'], first_change.id)
+        self.assertIn('First Edit', details['content'])
+        # Comparison between first edit and current (second edit) should contain <added> and <removed>
+        self.assertIn('<added>', details['comparison'])
+        self.assertIn('<removed>', details['comparison'])
+
+        # 4. Restore revision via action_restore_revision
+        self.page.action_restore_revision(first_change.id)
+        self.assertIn('First Edit', self.view.arch_base)
+
+        # 5. Check html_field_history_* compatibility methods
+        comp = self.page.html_field_history_get_comparison_at_revision('arch_base', second_change.id)
+        self.assertTrue(len(comp) > 0)

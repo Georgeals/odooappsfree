@@ -1,0 +1,74 @@
+.website-history-dialog-container {
+    height: 85vh !important;
+    max-height: 90vh !important;
+}
+
+.website-history-dialog {
+    height: calc(85vh - 120px);
+}
+
+.website-history-sidebar {
+    width: 260px;
+    min-width: 260px;
+    overflow-y: auto;
+
+    .list-group-item {
+        border: 1px solid #dee2e6;
+        cursor: pointer;
+        transition: all 0.15s ease-in-out;
+
+        &.active {
+            background-color: #714B67 !important; // Odoo purple
+            border-color: #714B67 !important;
+            color: #ffffff !important;
+
+            .fa-chevron-right {
+                color: #ffffff;
+            }
+        }
+
+        &:hover:not(.active) {
+            background-color: #f8f9fa;
+        }
+    }
+}
+
+.website-history-main {
+    min-width: 0;
+    overflow: hidden;
+
+    .nav-tabs .nav-link {
+        font-weight: 500;
+        color: #495057;
+        cursor: pointer;
+
+        &.active {
+            color: #714B67;
+            border-bottom: 2px solid #714B67;
+            font-weight: 600;
+        }
+    }
+}
+
+.website-history-view {
+    overflow-y: auto;
+    font-family: inherit;
+
+    added {
+        display: inline;
+        background-color: #c8f1af !important;
+        color: #155724;
+        padding: 1px 3px;
+        border-radius: 2px;
+    }
+
+    removed {
+        display: inline;
+        background-color: #f1afaf !important;
+        color: #721c24;
+        text-decoration: line-through;
+        opacity: 0.75;
+        padding: 1px 3px;
+        border-radius: 2px;
+    }
+}
