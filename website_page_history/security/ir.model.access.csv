@@ -1,2 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_website_changes_saver_user,access_website_changes_saver_user,model_website_changes_saver,base.group_user,1,1,1,1
+access_website_changes_saver_editor,access_website_changes_saver_editor,model_website_changes_saver,website.group_website_restricted_editor,1,0,1,0
+access_website_changes_saver_designer,access_website_changes_saver_designer,model_website_changes_saver,website.group_website_designer,1,1,1,1
