@@ -9,6 +9,7 @@
                 <field name="page_update_uid" widget="many2one_avatar_user"/>
                 <field name="page_id"/>
                 <field name="view_id"/>
+                <field name="lang" optional="show"/>
                 <button name="action_restore" type="object" string="Restore"
                         confirm="Are you sure you want to restore this version? Current page content will be replaced."
                         class="btn-secondary"/>
@@ -31,6 +32,7 @@
                         <group>
                             <field name="page_id"/>
                             <field name="view_id"/>
+                            <field name="lang"/>
                         </group>
                         <group>
                             <field name="page_update_date"/>
@@ -55,10 +57,11 @@
                 <field name="page_id"/>
                 <field name="view_id"/>
                 <field name="page_update_uid"/>
+                <field name="lang"/>
                 <separator/>
                 <filter string="Group by Page" name="group_by_page" context="{'group_by': 'page_id'}"/>
                 <filter string="Group by User" name="group_by_user" context="{'group_by': 'page_update_uid'}"/>
-                <filter string="Group by Date" name="group_by_date" context="{'group_by': 'page_update_date'}"/>
+                <filter string="Group by Language" name="group_by_lang" context="{'group_by': 'lang'}"/>
             </search>
         </field>
     </record>
