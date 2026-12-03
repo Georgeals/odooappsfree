@@ -9,17 +9,19 @@ export class WebsiteHistoryDialog extends Component {
     static template = "website_page_history.HistoryDialog";
     static components = { Dialog };
     static props = {
-        pageId: { type: [Number, Boolean] },
+        pageId: { type: [Number, Boolean], optional: true },
+        viewId: { type: [Number, Boolean], optional: true },
         pageName: { type: String, optional: true },
         websiteId: { type: [Number, Boolean], optional: true },
         path: { type: String, optional: true },
+        lang: { type: String, optional: true },
         historyMetadata: { type: Array, optional: true },
         currentContent: { type: String, optional: true },
         close: { type: Function },
     };
 
     setup() {
-        this.title = _t("History");
+        this.title = this.props.pageName ? _t("History: %s", this.props.pageName) : _t("History");
         this.size = "fullscreen";
         this.orm = useService("orm");
         this.notification = useService("notification");
@@ -45,15 +47,13 @@ export class WebsiteHistoryDialog extends Component {
 
     async selectRevision(revisionId) {
         this.state.selectedRevisionId = revisionId;
-        if (!this.props.pageId) {
-            return;
-        }
         this.state.loading = true;
         try {
             const details = await this.orm.call(
                 "website.page",
                 "get_page_history_revision_details",
-                [this.props.pageId, revisionId]
+                [revisionId],
+                { page_id: this.props.pageId }
             );
             this.state.revisionContent = markup(details.content || _t("<p class='text-muted'>No content available</p>"));
             this.state.revisionComparison = markup(details.comparison || _t("<p class='text-muted'>No differences detected with current version.</p>"));
@@ -66,7 +66,7 @@ export class WebsiteHistoryDialog extends Component {
     }
 
     async restoreRevision() {
-        if (!this.props.pageId || !this.state.selectedRevisionId) {
+        if (!this.state.selectedRevisionId) {
             return;
         }
         this.state.restoring = true;
@@ -74,7 +74,8 @@ export class WebsiteHistoryDialog extends Component {
             await this.orm.call(
                 "website.page",
                 "action_restore_revision",
-                [this.props.pageId, this.state.selectedRevisionId]
+                [this.state.selectedRevisionId],
+                { page_id: this.props.pageId }
             );
             this.notification.add(_t("Page version restored successfully."), {
                 type: "success",
