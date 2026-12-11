@@ -1,8 +1,11 @@
 /** @odoo-module **/
 
+import { onWillStart } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { patch } from "@web/core/utils/patch";
+import { user } from "@web/core/user";
 import { websiteCustomMenus } from "@website/services/website_custom_menus";
+import { NewContentSystrayItem } from "@website/client_actions/website_preview/new_content_systray_item";
 
 registry.category("website_custom_menus").add("website_page_history.menu_version_history", {
     isDisplayed: (env) => {
@@ -49,5 +52,18 @@ patch(websiteCustomMenus, {
             return origOpen(customMenu);
         };
         return res;
+    },
+});
+
+patch(NewContentSystrayItem.prototype, {
+    setup() {
+        super.setup();
+        onWillStart(async () => {
+            if (!this.isDesigner) {
+                this.isDesigner = await user.hasGroup(
+                    "website_page_history.group_website_content_manager"
+                );
+            }
+        });
     },
 });

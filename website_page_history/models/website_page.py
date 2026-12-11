@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
+import os
+import time
+
 from odoo import models, fields, api, _
 from odoo.exceptions import AccessError
+from odoo.addons.website.models.website_page import EXTENSION_TO_WEB_MIMETYPES
 
 
 class Page(models.Model):
@@ -22,6 +26,19 @@ class Page(models.Model):
             and not self.env.user.has_group('website.group_website_designer')
         )
 
+    @api.depends_context('uid')
+    def _compute_can_publish(self):
+        if self._is_content_manager_only():
+            for record in self:
+                record.can_publish = False
+        else:
+            super()._compute_can_publish()
+
+    def website_publish_button(self):
+        if not self.env.su and self._is_content_manager_only():
+            raise AccessError(_("Content Managers are not allowed to publish or unpublish pages."))
+        return super().website_publish_button()
+
     @api.model_create_multi
     def create(self, vals_list):
         if not self.env.su and self._is_content_manager_only():
@@ -33,9 +50,34 @@ class Page(models.Model):
 
     def write(self, vals):
         if not self.env.su and self._is_content_manager_only():
-            if vals.get('is_published') or vals.get('website_published'):
-                raise AccessError(_("Content Managers are not allowed to publish pages."))
+            if 'is_published' in vals or 'website_published' in vals:
+                raise AccessError(_("Content Managers are not allowed to publish or unpublish pages."))
         return super().write(vals)
+
+    def _get_response_raw(self, request):
+        response = super()._get_response_raw(request)
+        if response is not None:
+            return response
+
+        # Allow Content Managers to view and edit unpublished pages instead of getting 404
+        if (
+            self._is_content_manager_only()
+            and (
+                self.website_id
+                or self.view_id.id == self.env['ir.ui.view'].with_context(
+                    website_id=request.website.id
+                )._get_cached_template_info(self.view_id.key)['id']
+            )
+        ):
+            req_page = request.httprequest.path
+            _, ext = os.path.splitext(req_page)
+            response = request.render(self.view_id.id, {
+                'main_object': self,
+            }, mimetype=EXTENSION_TO_WEB_MIMETYPES.get(ext, 'text/html'))
+            response.time = time.time()
+            return response
+
+        return None
 
     def _check_designer_permission(self):
         if not self.env.user.has_group('website.group_website_designer'):

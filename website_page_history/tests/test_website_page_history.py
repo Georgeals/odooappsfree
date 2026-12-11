@@ -189,9 +189,26 @@ class TestWebsitePageHistory(TransactionCase):
                 'is_published': True,
             })
 
-        # 4. Cannot publish an existing page
+        # 4. Cannot publish an unpublished page OR unpublish a published page
         with self.assertRaises(AccessError):
             new_page.write({'is_published': True})
+        with self.assertRaises(AccessError):
+            self.page.with_user(cm).write({'is_published': False})
+        with self.assertRaises(AccessError):
+            self.page.with_user(cm).website_publish_button()
+        self.assertFalse(self.page.with_user(cm).can_publish)
+        self.assertFalse(new_page.with_user(cm).can_publish)
+
+        # 4b. Can edit published pages too
+        self.view.with_user(cm).save('<p id="test_p">CM Edited Published</p>', xpath="//p[@id='test_p']")
+        self.view.invalidate_recordset(['arch_base'])
+        self.assertIn('CM Edited Published', self.view.arch_base)
+
+        # 4c. Can create a new unpublished page via website.new_page (+ New -> Page)
+        res = self.website.with_user(cm).new_page('CM Created Via New', add_menu=True)
+        created_page = self.env['website.page'].sudo().browse(res['page_id'])
+        self.assertTrue(created_page.exists())
+        self.assertFalse(created_page.is_published)
 
         # 5. Cannot delete (unlink) pages or views
         with self.assertRaises(AccessError):
@@ -234,3 +251,17 @@ class TestWebsitePageHistory(TransactionCase):
                 rev.with_user(user).action_compare()
             with self.assertRaises(AccessError):
                 rev.with_user(user).action_restore()
+
+    def test_07_post_init_hook_snapshots_all_pages(self):
+        """post_init_hook saves an initial snapshot for every existing website page."""
+        from odoo.addons.website_page_history import _post_init_save_existing_pages
+
+        self.env['website.changes.saver'].sudo().search([]).unlink()
+        all_pages = self.env['website.page'].sudo().search([('view_id', '!=', False)])
+        self.assertTrue(all_pages)
+
+        _post_init_save_existing_pages(self.env)
+
+        saved_page_ids = set(self.env['website.changes.saver'].sudo().search([]).mapped('page_id').ids)
+        for p in all_pages:
+            self.assertIn(p.id, saved_page_ids)

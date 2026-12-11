@@ -33,4 +33,5 @@ and allows Website Editors and Designers to view, compare code diffs and restore
     'installable': True,
     'application': False,
     'license': 'LGPL-3',
+    'post_init_hook': '_post_init_save_existing_pages',
 }
