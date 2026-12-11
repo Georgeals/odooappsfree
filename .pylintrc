@@ -1,0 +1,22 @@
+
+
+[MASTER]
+load-plugins=pylint_odoo
+#score=n
+
+[ODOOLINT]
+; readme-template-url=""
+manifest-required-authors=ArtLine
+manifest-required-keys=license
+manifest-deprecated-keys=description,active
+license-allowed=AGPL-3,GPL-2,GPL-2 or any later version,GPL-3,GPL-3 or any later version,LGPL-3
+valid-odoo-versions=19.0
+
+[MESSAGES CONTROL]
+disable=all
+enable=odoolint
+
+[REPORTS]
+msg-template={path}:{line}: [{msg_id}({symbol}), {obj}] {msg}
+output-format=colorized
+reports=no
