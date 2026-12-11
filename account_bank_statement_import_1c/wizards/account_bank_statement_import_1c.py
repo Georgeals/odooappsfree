@@ -1,14 +1,15 @@
-﻿# -*- encoding: utf-8 -*-
-# Copyright ArtLineStudio Ltd, 2019 (<https://artline-erp.ru>)
+﻿# Copyright ArtLineStudio Ltd, 2019 (<https://artline-erp.ru>)
 # Author: George Yanguzov <info@artline-erp.ru>
 # License AGPL-3.0 or later (<http://www.gnu.org/licenses/agpl>).
 
 import logging
 import re
+
 import dateutil.parser
 
 from odoo import api, models
 from odoo.exceptions import UserError
+
 from odoo.addons.base.models.res_bank import sanitize_account_number
 
 _logger = logging.getLogger(__name__)
@@ -209,18 +210,18 @@ class AccountStatementImport(models.TransientModel):
         return currency_code, account_number, [stmt_vals]
 
     def _complete_stmts_vals(self, stmts_vals, journal, account_number):
-        """Match partner by INN first, then fallback to account_number and name."""
+        """Match partner by bank account number, then VAT and name."""
+        # Call super which matches by bank account number via speeddict
+        stmts_vals = super()._complete_stmts_vals(stmts_vals, journal, account_number)
+        
         partner_obj = self.env["res.partner"]
-        has_inn_field = "inn" in partner_obj._fields
-
+        
         for statement in stmts_vals:
             for line_vals in statement.get("transactions", []):
-                # 1. Match by INN if provided
-                inn = line_vals.get("inn")
+                # 1. Match by INN if provided and clean up custom temporary key so create() on account.bank.statement.line doesn't fail
+                inn = line_vals.pop("inn", None)
                 if inn and not line_vals.get("partner_id"):
-                    partner = False
-                    if has_inn_field:
-                        partner = partner_obj.search([("inn", "=", inn)], limit=1)
+                    partner = False                    
                     if not partner:
                         partner = partner_obj.search([("vat", "in", [inn, f"RU{inn}"])], limit=1)
                     if not partner:
@@ -229,14 +230,9 @@ class AccountStatementImport(models.TransientModel):
                         line_vals["partner_id"] = partner.id
                         line_vals["partner_name"] = partner.name
 
-        # Call super which matches by bank account number via speeddict
-        stmts_vals = super()._complete_stmts_vals(stmts_vals, journal, account_number)
-
         # 2. If still no partner matched, fallback to partner name
         for statement in stmts_vals:
             for line_vals in statement.get("transactions", []):
-                # Clean up custom temporary key so create() on account.bank.statement.line doesn't fail
-                line_vals.pop("inn", None)
                 if not line_vals.get("partner_id") and line_vals.get("partner_name"):
                     raw_name = line_vals["partner_name"].strip()
                     # Try exact name match
