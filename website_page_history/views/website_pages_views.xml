@@ -1,27 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Add changes count and button in website page list view -->
+    <!-- Add changes count and button in website page list view (Designer only) -->
     <record id="website_pages_tree_view_inherited" model="ir.ui.view">
         <field name="name">website.page.list.inherited</field>
         <field name="model">website.page</field>
         <field name="inherit_id" ref="website.website_pages_tree_view"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='website_id']" position="after">
-                <field name="changes_count" string="Changes" optional="show"/>
+                <field name="changes_count" string="Changes" optional="show" groups="website.group_website_designer"/>
                 <button name="action_changes_view" type="object"
-                        string="Changes" icon="fa-history" class="btn-secondary"/>
+                        string="Changes" icon="fa-history" class="btn-secondary"
+                        groups="website.group_website_designer"/>
             </xpath>
         </field>
     </record>
 
-    <!-- Add smart button in website page form view -->
+    <!-- Add smart button in website page form view (Designer only) -->
     <record id="website_pages_form_view_inherited" model="ir.ui.view">
         <field name="name">website.page.form.inherited</field>
         <field name="model">website.page</field>
         <field name="inherit_id" ref="website.website_pages_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//sheet/*[1]" position="before">
-                <div class="oe_button_box" name="button_box">
+                <div class="oe_button_box" name="button_box" groups="website.group_website_designer">
                     <button name="action_changes_view" type="object" class="oe_stat_button" icon="fa-history">
                         <field name="changes_count" widget="statinfo" string="History"/>
                     </button>
@@ -29,4 +30,12 @@
             </xpath>
         </field>
     </record>
+
+    <!-- Add Version History under This page menu in Website Preview -->
+    <menuitem id="menu_version_history"
+        parent="website.menu_current_page"
+        sequence="25"
+        name="Version History"
+        groups="website.group_website_designer"
+        action="website.website_preview"/>
 </odoo>

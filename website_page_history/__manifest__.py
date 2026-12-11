@@ -3,22 +3,30 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl.html).
 {
     'name': 'Website Page History',
-    'summary': 'Save and view history of changes made through website editor',
+    'summary': 'Save, compare and restore history of changes made through website editor',
     'category': 'Website',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'author': 'ArtLine',
     'website': 'https://artlinespb.ru',
     'depends': [
         'website',
     ],
     'description': """
-The module saves all changes made through the website editor and allows viewing and restoring previous page versions.
+The module saves all changes made through the website editor, provides a Content Manager group,
+and allows Website Editors and Designers to view, compare code diffs and restore previous page versions.
 """,
     'data': [
+        'security/website_page_history_security.xml',
         'security/ir.model.access.csv',
         'views/website_pages_views.xml',
         'views/website_changes_view.xml',
+        'views/website_compare_wizard_views.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'website_page_history/static/src/services/website_custom_menus.js',
+        ],
+    },
     'images': [
         'static/description/icon.png',
     ],

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_website_content_manager" model="res.groups">
+        <field name="name">Content Manager</field>
+        <field name="sequence">15</field>
+        <field name="privilege_id" ref="website.res_groups_privilege_website"/>
+        <field name="implied_ids" eval="[(4, ref('website.group_website_restricted_editor'))]"/>
+    </record>
+
+    <record id="website.group_website_designer" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_website_content_manager'))]"/>
+    </record>
+
+    <data noupdate="1">
+        <record id="website_content_manager_edit_qweb" model="ir.rule">
+            <field name="name">website_content_manager: Manage qWeb views (no unlink)</field>
+            <field name="model_id" ref="base.model_ir_ui_view"/>
+            <field name="domain_force">[('type', '=', 'qweb')]</field>
+            <field name="groups" eval="[(4, ref('group_website_content_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="website_content_manager_view" model="ir.rule">
+            <field name="name">website_content_manager: read-only non-qweb views</field>
+            <field name="model_id" ref="base.model_ir_ui_view"/>
+            <field name="domain_force">[('type', '!=', 'qweb')]</field>
+            <field name="groups" eval="[(4, ref('group_website_content_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+    </data>
+</odoo>

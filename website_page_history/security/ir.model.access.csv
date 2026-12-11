@@ -1,2 +1,6 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_website_changes_saver_user,access_website_changes_saver_user,model_website_changes_saver,base.group_user,1,1,1,1
+access_website_page_content_manager,website.page.content.manager,website.model_website_page,group_website_content_manager,1,1,1,0
+access_website_ir_ui_view_content_manager,ir.ui.view.content.manager,base.model_ir_ui_view,group_website_content_manager,1,1,1,0
+access_website_menu_content_manager,website.menu.content.manager,website.model_website_menu,group_website_content_manager,1,1,1,0
+access_website_changes_saver_designer,website.changes.saver.designer,model_website_changes_saver,website.group_website_designer,1,1,1,1
+access_website_page_history_compare_wizard_designer,website.page.history.compare.wizard.designer,model_website_page_history_compare_wizard,website.group_website_designer,1,1,1,1
