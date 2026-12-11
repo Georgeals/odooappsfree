@@ -92,6 +92,10 @@ class TestWebsitePageHistory(TransactionCase):
         self.assertTrue(wizard.arch_diff)
         self.assertIn('<table class="diff"', wizard.arch_diff)
         self.assertIn('diff_chg', wizard.arch_diff)
+        # Revision (old) must be on the left, Current (new) on the right
+        rev_pos = wizard.arch_diff.find(str(v1_change.page_update_date))
+        cur_pos = wizard.arch_diff.find('(Current)')
+        self.assertGreater(cur_pos, rev_pos)
 
         # Step 4: Click Restore on wizard
         restore_res = wizard.action_restore()

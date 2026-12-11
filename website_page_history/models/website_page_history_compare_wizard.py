@@ -72,8 +72,8 @@ class WebsitePageHistoryCompareWizard(models.TransientModel):
             rev_label = f"{wiz.view_id.display_name} ({rev_date})" if rev_date else _("Selected Revision")
 
             wiz.arch_diff = get_diff(
-                (current_arch, current_label),
                 (revision_arch, rev_label),
+                (current_arch, current_label),
                 custom_style=False,
                 dark_color_scheme=bool(request and request.cookies.get('color_scheme') == 'dark'),
             )
