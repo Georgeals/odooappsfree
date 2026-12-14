@@ -1,0 +1,272 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="generator" content="Odoo Website Page History Documentation" />
+<title>Website Page History</title>
+<style type="text/css">
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: #212529;
+    margin: 0;
+    padding: 0;
+}
+.document {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+h1.title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #714B67;
+    padding-bottom: 8px;
+    color: #714B67;
+}
+h2 {
+    font-size: 1.4rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 4px;
+    color: #343a40;
+}
+h3 {
+    font-size: 1.15rem;
+    margin-top: 1.25rem;
+    color: #495057;
+}
+ul, ol {
+    padding-left: 1.5rem;
+}
+li {
+    margin-bottom: 0.4rem;
+}
+code {
+    background-color: #f8f9fa;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-size: 0.92em;
+    border: 1px solid #e9ecef;
+}
+img.screenshot {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 16px 0;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+}
+table.roles-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+table.roles-table th,
+table.roles-table td {
+    border: 1px solid #dee2e6;
+    padding: 8px 12px;
+    text-align: left;
+}
+table.roles-table th {
+    background-color: #f8f9fa;
+}
+.toc {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 12px 20px;
+    margin: 16px 0 24px 0;
+}
+</style>
+</head>
+<body>
+<div class="document" id="website-page-history">
+    <h1 class="title">Website Page History</h1>
+
+    <p>
+        <strong>Website Page History</strong> automatically tracks every change saved through the
+        Odoo Website Builder, allows <em>Website Editors and Designers</em> to compare revisions
+        side-by-side and restore previous versions, and introduces a dedicated
+        <strong>Content Manager</strong> access group for safe collaborative editing.
+    </p>
+
+    <div class="toc">
+        <p><strong>Table of contents</strong></p>
+        <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#configuration">Configuration</a></li>
+            <li><a href="#usage">Usage</a></li>
+            <li><a href="#access-rights">Security &amp; Access Rights</a></li>
+            <li><a href="#bug-tracker">Bug Tracker</a></li>
+            <li><a href="#credits">Credits</a></li>
+        </ul>
+    </div>
+
+    <div class="section" id="features">
+        <h2>Features</h2>
+        <ul>
+            <li>
+                <strong>Automatic revision snapshots:</strong> Every save performed via the
+                Odoo Website Builder (<code>ir.ui.view.save</code>) automatically records a snapshot
+                of the view XML architecture along with the author, exact timestamp, and editing language.
+            </li>
+            <li>
+                <strong>Initial baseline on installation:</strong> A <code>post_init_hook</code>
+                captures initial snapshots of all existing website pages right when the module is installed.
+            </li>
+            <li>
+                <strong>Version History menu in Website Preview:</strong> Adds
+                <em>Site &rarr; This page &rarr; Version History</em> for <em>Editor and Designer</em> users,
+                opening the revision list filtered for the current page or dynamic template.
+            </li>
+            <li>
+                <strong>Side-by-side code comparison &amp; one-click restore:</strong> The
+                <strong>Compare / Restore Version</strong> wizard highlights removed code in red
+                (selected revision on the left) and added code in green (current version on the right),
+                allowing safe rollback with a single click on <strong>Restore</strong>.
+            </li>
+            <li>
+                <strong>Multi-language (i18n) support:</strong> Tracks the active language of each revision
+                and restores content strictly within that language context without overwriting other translations.
+            </li>
+            <li>
+                <strong>Content Manager role:</strong> Adds a granular security group positioned between
+                <em>Restricted Editor</em> and <em>Editor and Designer</em> so content editors can create
+                unpublished drafts and edit pages without being able to publish, unpublish, delete pages,
+                or modify page properties.
+            </li>
+        </ul>
+    </div>
+
+    <div class="section" id="configuration">
+        <h2>Configuration</h2>
+        <ol>
+            <li>Install the <strong>Website Page History</strong> (<code>website_page_history</code>) module.</li>
+            <li>
+                During installation, initial snapshots of all existing website pages are created
+                automatically.
+            </li>
+            <li>
+                To assign the <strong>Content Manager</strong> role, go to
+                <em>Settings &rarr; Users &amp; Companies &rarr; Users</em>, open a user, and select
+                <strong>Content Manager</strong> under the <em>Website</em> access rights section.
+            </li>
+        </ol>
+    </div>
+
+    <div class="section" id="usage">
+        <h2>Usage</h2>
+
+        <h3>Version History &rarr; Compare &rarr; Restore (Editor and Designer)</h3>
+        <ol>
+            <li>Open any page in the <strong>Website</strong> application.</li>
+            <li>In the top bar, click <em>Site &rarr; This page &rarr; Version History</em>.</li>
+            <li>
+                Review the list of saved revisions (date, author, language, page, and view) and click
+                <strong>Compare</strong> on any revision.
+            </li>
+        </ol>
+        <img class="screenshot" src="version_history_list.png" alt="List of changes for a website page with Compare and Restore actions" />
+
+        <ol start="4">
+            <li>
+                Inspect the side-by-side code diff in the <strong>Compare / Restore Version</strong> dialog:
+                the selected revision is displayed on the left (removed lines in red) and the current
+                version on the right (added lines in green).
+            </li>
+            <li>
+                Click <strong>Restore</strong> to roll back the page architecture to the selected revision.
+                The restoration is also logged as a new entry in the history.
+            </li>
+        </ol>
+        <img class="screenshot" src="compare_restore_wizard.png" alt="Compare and Restore Version side-by-side code diff dialog" />
+
+        <h3>Page Editing &amp; Draft Creation (Content Manager)</h3>
+        <p>
+            Users in the <strong>Content Manager</strong> group can create new unpublished pages via
+            <em>New &rarr; Page</em> and edit both published and unpublished pages in the Website Builder,
+            while the <em>Published</em> toggle, page deletion, <em>This page &rarr; Properties</em>,
+            and <em>Version History</em> remain restricted.
+        </p>
+        <img class="screenshot" src="content_manager_new_page.png" alt="Content Manager top bar showing New Page option with Published switch hidden" />
+    </div>
+
+    <div class="section" id="access-rights">
+        <h2>Security &amp; Access Rights</h2>
+        <table class="roles-table">
+            <thead>
+                <tr>
+                    <th>Action</th>
+                    <th>Restricted Editor</th>
+                    <th>Content Manager</th>
+                    <th>Editor and Designer</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Create new unpublished pages (<code>New &rarr; Page</code>)</td>
+                    <td>No</td>
+                    <td>Yes (unpublished only)</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>Edit published &amp; unpublished pages</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>Publish / Unpublish pages (<code>Published</code> toggle)</td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>Delete pages or views</td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>Edit <em>This page &rarr; Properties</em></td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>Access <em>Version History</em>, <em>Compare</em> &amp; <em>Restore</em></td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section" id="bug-tracker">
+        <h2>Bug Tracker</h2>
+        <p>
+            Bugs and feature requests are tracked on GitHub. If you encounter an issue, please check
+            whether it has already been reported before opening a new issue with steps to reproduce.
+        </p>
+    </div>
+
+    <div class="section" id="credits">
+        <h2>Credits</h2>
+        <h3>Authors</h3>
+        <ul>
+            <li>ArtLine (<a href="https://artline-erp.ru/">https://artline-erp.ru/</a>)</li>
+        </ul>
+        <h3>Contributors</h3>
+        <ul>
+            <li>ArtLine &lt;<a href="mailto:maksimov@artline-erp.ru">maksimov@artline-erp.ru</a>&gt;</li>
+            <li>ArtLine &lt;<a href="mailto:artem@artline-erp.ru">artem@artline-erp.ru</a>&gt;</li>
+            <li>Support: <a href="mailto:info@artline-erp.ru">info@artline-erp.ru</a></li>
+        </ul>
+        <p><img src="logo.png" alt="ArtLine logo" /></p>
+    </div>
+</div>
+</body>
+</html>

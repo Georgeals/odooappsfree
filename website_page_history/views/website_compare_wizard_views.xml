@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="website_page_history_compare_wizard_view" model="ir.ui.view">
+        <field name="name">website.page.history.compare.wizard.form</field>
+        <field name="model">website.page.history.compare.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Compare / Restore Version">
+                <group>
+                    <group>
+                        <field name="has_diff" invisible="1"/>
+                        <field name="change_id" invisible="1"/>
+                        <field name="view_id" invisible="1"/>
+                        <field name="view_name"/>
+                        <field name="page_id"/>
+                    </group>
+                    <group>
+                        <field name="page_update_date"/>
+                        <field name="page_update_uid"/>
+                        <field name="lang"/>
+                    </group>
+                </group>
+                <field name="arch_diff" invisible="not arch_diff"/>
+                <div class="alert alert-info my-2" role="alert" invisible="arch_diff">
+                    No differences between the selected revision and current view architecture.
+                </div>
+                <footer>
+                    <button string="Restore" name="action_restore" type="object" class="btn-primary"
+                            invisible="not has_diff"
+                            confirm="Are you sure you want to restore this version? Current page content will be replaced."
+                            data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
