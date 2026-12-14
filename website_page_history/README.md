@@ -1,22 +1,57 @@
 # Website Page History
 
-The module saves all changes made through the website editor and provides an interface for interacting with these changes in Odoo 19.
+Модуль для **Odoo 19**, который автоматически сохраняет историю изменений страниц сайта, позволяет сравнивать версии кода с текущей и откатываться к выбранной ревизии, а также добавляет роль **Контент-менеджер** для безопасной работы редакторов.
 
-## Features
+## Основные возможности
 
-- **Automated change tracking:** Every time a page is saved via the website editor, a snapshot of the view architecture is saved.
-- **Audit trail:** Tracks the author and exact timestamp of every change.
-- **Version restoration:** Easily restore previous page versions directly from the backend change details or list.
-- **Page statistics:** Quick access to history count and change list directly from the Website Pages list and form views.
+- **Автоматическое сохранение версий:** при каждом сохранении страницы через конструктор сайта (`ir.ui.view.save`) создаётся снимок XML-архитектуры с фиксацией автора, даты/времени и языка редактирования.
+- **Снимки всех страниц при установке:** хук `post_init_hook` (`_post_init_save_existing_pages`) автоматически сохраняет начальные снимки всех существующих страниц сайта во время установки модуля.
+- **Пункт меню `This page → Version History`:** открывает список сохранённых изменений (`website.changes.saver`) для текущей страницы или динамического шаблона.
+- **Построчное сравнение кода и откат (`Compare → Restore`):** окно **Compare / Restore Version** сравнивает выбранную ревизию (слева, удалённый код подсвечен красным) с текущей версией (справа, добавленный код подсвечен зелёным) и позволяет восстановить выбранную версию одной кнопкой **Restore**.
+- **Поддержка мультиязычности (i18n):** каждая ревизия хранит язык редактирования (`lang`); при сравнении и откате используется контекст соответствующего языка без затирания переводов на другие языки.
+- **Группа «Контент-менеджер» (`Content Manager`):** промежуточная роль между *Restricted Editor* и *Editor and Designer* для создания черновиков и редактирования контента без права публикации и удаления страниц.
 
-## Instruction
+## Установка и настройка
 
-1. Open the **Website** application.
-2. In the menu, go to **Site -> Pages**.
-3. You will see all website pages with the number of changes made and a **Changes** button to open the history list.
-4. From the changes list or form, view the saved XML architecture and click **Restore** to roll back to any previous state.
+1. Установите модуль **Website Page History** (`website_page_history`).
+2. Во время установки автоматически создадутся начальные снимки всех существующих страниц `website.page`.
+3. Для назначения роли контент-менеджера перейдите в **Настройки → Пользователи и компании → Пользователи** и в блоке прав **Website** выберите **Content Manager**.
 
-Contributors
+## Использование
 
- - ArtLine, maksimov@artline-erp.ru
+### Просмотр истории, сравнение и откат (Editor and Designer)
 
+1. Откройте нужную страницу в приложении **Website**.
+2. В верхнем меню выберите **Site → This page → Version History** — откроется список `List of changes for page` (`website.changes.saver`).
+3. Нажмите кнопку **Compare** на нужной ревизии.
+
+![Список изменений страницы](static/description/version_history_list.png)
+
+4. В открывшемся окне **Compare / Restore Version** проверьте различия кода (слева — выбранная ревизия, справа — текущая версия; удалённый код выделен красным, добавленный — зелёным).
+5. Нажмите **Restore**, чтобы откатить код страницы к выбранной ревизии (факт отката также фиксируется в истории).
+
+![Окно сравнения и восстановления версии](static/description/compare_restore_wizard.png)
+
+### Работа контент-менеджера (Content Manager)
+
+Пользователи с группой **Content Manager** могут создавать новые **неопубликованные** страницы через **New → Page** и редактировать опубликованные и неопубликованные страницы в конструкторе, при этом переключатель **Published**, удаление страниц, **This page → Properties** и **Version History** им недоступны.
+
+![Меню New → Page для Контент-менеджера](static/description/content_manager_new_page.png)
+
+## Матрица прав доступа
+
+| Действие | Restricted Editor | Content Manager | Editor and Designer |
+| :--- | :---: | :---: | :---: |
+| Создание новых неопубликованных страниц (`New → Page`) | Нет | Да (только черновики) | Да |
+| Редактирование опубликованных и неопубликованных страниц | Нет | Да | Да |
+| Публикация / снятие с публикации (`Published`) | Нет | Нет | Да |
+| Удаление страниц и шаблонов | Нет | Нет | Да |
+| Редактирование `This page → Properties` | Нет | Нет | Да |
+| Просмотр `Version History`, `Compare` и `Restore` | Нет | Нет | Да |
+
+## Поддержка и авторы
+
+- **Автор:** ArtLine ([https://artline-erp.ru/](https://artline-erp.ru/))
+- **Контрибьюторы:** ArtLine (`maksimov@artline-erp.ru`, `artem@artline-erp.ru`)
+- **Поддержка:** `george@artlinespb.ru`
+- **Лицензия:** LGPL-3
