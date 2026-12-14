@@ -53,5 +53,5 @@
 
 - **Автор:** ArtLine ([https://artline-erp.ru/](https://artline-erp.ru/))
 - **Контрибьюторы:** ArtLine (`maksimov@artline-erp.ru`, `artem@artline-erp.ru`)
-- **Поддержка:** `george@artlinespb.ru`
+- **Поддержка:** `info@artline-erp.ru`
 - **Лицензия:** LGPL-3

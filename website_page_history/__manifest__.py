@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-# Copyright ArtLine Ltd <http://artlinespb.ru>, 2024-2026
+# Copyright ArtLineStudio Ltd <http://artline-erp.ru>, 2024-2026
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl.html).
 {
     'name': 'Website Page History',
@@ -7,7 +6,7 @@
     'category': 'Website',
     'version': '19.0.1.1.1',
     'author': 'ArtLine',
-    'website': 'https://artlinespb.ru',
+    'website': 'https://artline-erp.ru',
     'depends': [
         'website',
     ],

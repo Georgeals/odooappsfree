@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from odoo import models, fields, api, _
 from odoo.addons.base.models.ir_ui_view import get_diff
 from odoo.http import request
