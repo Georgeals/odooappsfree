@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_inherit_saby" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.saby</field>
+        <field name="model">account.move</field>
+        <field name="priority">30</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-danger" role="alert" invisible="sbis_move_state != 'error'">
+                    There was an error while sending this invoice via Saby.
+                </div>
+            </xpath>
+            <xpath expr="//button[@name='button_draft']" position="attributes">
+                <attribute name="invisible" add="sbis_is_sent" separator=" or "/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button type="object" class="oe_stat_button"
+                        id="update_state_sbis" icon="fa-refresh"
+                        name="update_state_sbis"
+                        invisible="not sbis_guid">
+                    <div class="o_form_field o_stat_info">
+                        <span class="o_stat_value">Saby</span>
+                        <span class="o_stat_text">Update Status</span>
+                    </div>
+                </button>
+                <button type="object" class="oe_stat_button"
+                        id="open_sbis_url" icon="fa-external-link"
+                        name="open_sbis_url"
+                        invisible="not sbis_url">
+                    <div class="o_form_field o_stat_info">
+                        <span class="o_stat_value">Saby</span>
+                        <span class="o_stat_text">Open</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="/form/sheet/notebook[1]" position="inside">
+                <page id="sbis_tab" name="sbis_tab" string="Saby EDI" invisible="not sbis_guid and not sbis_move_state">
+                    <group>
+                        <group>
+                            <field name="sbis_move_state"/>
+                            <field name="sbis_state"/>
+                        </group>
+                        <group>
+                            <field name="sbis_url" widget="url"/>
+                            <field name="sbis_guid"/>
+                            <field name="sbis_is_sent" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="edi_document_ids" nolabel="1" mode="list" readonly="1">
+                        <list string="EDI Documents" edit="false" create="false">
+                            <field name="name"/>
+                            <field name="guid"/>
+                            <field name="state"/>
+                            <field name="error"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_out_invoice_tree_inherit_saby" model="ir.ui.view">
+        <field name="name">account.move.out.invoice.list.inherit.saby</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_out_invoice_tree"/>
+        <field name="arch" type="xml">
+            <field name="status_in_payment" position="before">
+                <field name="sbis_move_state" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_out_credit_note_tree_inherit_saby" model="ir.ui.view">
+        <field name="name">account.move.credit.note.list.inherit.saby</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_out_credit_note_tree"/>
+        <field name="arch" type="xml">
+            <field name="status_in_payment" position="before">
+                <field name="sbis_move_state" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_filter_inherit_saby" model="ir.ui.view">
+        <field name="name">account.invoice.select.inherit.saby</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/group/filter[@name='status']" position="after">
+                <filter string="Saby Status" name="sbis_move_state" context="{'group_by': 'sbis_move_state'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,45 @@
+# Translation of Odoo Server.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+#. module: sbis_exchange
+#: model:ir.model.fields.selection,name:sbis_exchange.selection__res_partner__invoice_sending_method__saby
+msgid "by Saby"
+msgstr "через Saby (СБИС)"
+
+#. module: sbis_exchange
+#: model:ir.model.fields.selection,name:sbis_exchange.selection__res_partner__invoice_edi_format__saby_upd_5_03
+msgid "Transfer Document - Version 5.03"
+msgstr "Передат. документ - Версия 5.03"
+
+#. module: sbis_exchange
+#: model:ir.model.fields,field_description:sbis_exchange.field_account_bank_statement_line__sbis_move_state
+#: model:ir.model.fields,field_description:sbis_exchange.field_account_move__sbis_move_state
+msgid "Saby Status"
+msgstr "Статус Saby"
+
+#. module: sbis_exchange
+#: model:ir.model.fields,field_description:sbis_exchange.field_account_bank_statement_line__sbis_url
+#: model:ir.model.fields,field_description:sbis_exchange.field_account_move__sbis_url
+msgid "Saby URL"
+msgstr "Ссылка в Saby"
+
+#. module: sbis_exchange
+#: model:ir.model.fields,field_description:sbis_exchange.field_res_company__sbis_edi_mode
+#: model:ir.model.fields,field_description:sbis_exchange.field_res_config_settings__sbis_edi_mode
+msgid "Saby Environment"
+msgstr "Стенд Saby"
+
+#. module: sbis_exchange
+#: model:ir.model.fields.selection,name:sbis_exchange.selection__res_company__sbis_edi_mode__prod
+msgid "Production"
+msgstr "Боевой стенд"
+
+#. module: sbis_exchange
+#: model:ir.model.fields.selection,name:sbis_exchange.selection__res_company__sbis_edi_mode__test
+msgid "Test"
+msgstr "Тестовый стенд"

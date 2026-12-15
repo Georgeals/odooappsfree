@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title>Saby (SBIS) Exchange</title>
+</head>
+<body>
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#875A7B;">Saby (SBIS) Exchange</h2>
+        <h3 class="oe_slogan">Electronic Document Interchange (EDI) with Saby for Odoo 19</h3>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <p>
+                This module integrates Odoo 19 Invoicing with the <strong>Saby (SBIS)</strong> Electronic Document
+                Interchange (EDI) platform using the standard Odoo <em>Send</em> workflow (similar to Peppol).
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">Key Features</h3>
+        <div class="oe_span12">
+            <ul>
+                <li><strong>Standard Odoo Send Integration:</strong> Select <em>by Saby</em> and format <em>Transfer Document - Version 5.03</em> (<code>ON_NSCHFDOPPR</code> XML) on the customer card and send directly from the standard Send modal.</li>
+                <li><strong>XML-Only Transmission:</strong> Generates and sends a single UTD 5.03 XML file in <code>WINDOWS-1251</code> encoding without unnecessary PDF attachments.</li>
+                <li><strong>Production &amp; Test Environments:</strong> Switch per company between Production (<code>online.sbis.ru</code>) and Test (<code>fix-online.sbis.ru</code>) Saby API servers in Accounting Settings.</li>
+                <li><strong>Multi-Company Support:</strong> Configure separate Saby credentials, account numbers, and environments for each company.</li>
+                <li><strong>Status Tracking &amp; Daily Sync:</strong> Tracks all Saby document states in invoice list and form views, updates statuses daily via scheduled action, and provides a direct link to open the document in Saby.</li>
+                <li><strong>Error Handling &amp; Draft Lock:</strong> Validates partner INN/KPP before sending, logs errors in chatter and invoice banners (single &amp; batch send), and prevents resetting sent invoices to draft.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">Configuration</h3>
+        <div class="oe_span12">
+            <ol>
+                <li>Install <code>l10n_ru_common</code> and <code>sbis_exchange</code>.</li>
+                <li>Go to <strong>Accounting / Invoicing &rarr; Configuration &rarr; Settings &rarr; Electronic Invoicing (Saby / SBIS)</strong> and enter your Saby login, password, optional account number, and environment (Test / Production).</li>
+                <li>On the Customer card (<strong>Invoicing</strong> tab), fill in INN/KPP and set <strong>Invoice sending</strong> to <em>by Saby</em> and <strong>eInvoice format</strong> to <em>Transfer Document - Version 5.03</em>.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">Credits &amp; License</h3>
+        <div class="oe_span12">
+            <p>
+                <strong>Author:</strong> ArtLineStudio Ltd. (<a href="https://artline-erp.ru/">https://artline-erp.ru/</a>)<br/>
+                <strong>License:</strong> LGPL-3
+            </p>
+        </div>
+    </div>
+</section>
+</body>
+</html>

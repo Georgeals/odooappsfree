@@ -4,25 +4,25 @@
 #    ArtLineStudio Ltd.
 #    Copyright (C) 2021-TODAY ArtLineStudio(<https://artlinespb.ru/>).
 #    Author: George Yanguzov(<george@artlinespb.ru>)
-#    you can modify it under the terms of the GNU LESSER
-#    GENERAL PUBLIC LICENSE (LGPL v3), Version 3.
-#    This program is distributed in the hope that it will be useful,
-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#    GNU LESSER GENERAL PUBLIC LICENSE (LGPL v3) for more details.
-#
-#    You should have received a copy of the GNU LESSER GENERAL PUBLIC LICENSE
-#    GENERAL PUBLIC LICENSE (LGPL v3) along with this program.
-#    If not, see <http://www.gnu.org/licenses/>.
+#    License LGPL-3.0 or later (<http://www.gnu.org/licenses/lgpl>).
 #
 ##############################################################################
 
-from odoo import models, fields
+from odoo import fields, models
 
 
 class ResCompany(models.Model):
     _inherit = 'res.company'
 
-    sbis_login = fields.Char(strng="Логин")
-    sbis_password = fields.Char(string="Пароль")
-    sbis_number_account = fields.Char(string="НомерАккаунта")
+    sbis_edi_mode = fields.Selection(
+        selection=[
+            ('prod', 'Production'),
+            ('test', 'Test'),
+        ],
+        string='Saby Environment',
+        default='test',
+        required=True,
+    )
+    sbis_login = fields.Char(string='Saby Login')
+    sbis_password = fields.Char(string='Saby Password')
+    sbis_number_account = fields.Char(string='Saby Account Number')
