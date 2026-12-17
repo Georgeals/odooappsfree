@@ -91,7 +91,10 @@ class WebsiteChangesSaver(models.Model):
             raise UserError(_("Revision #%s cannot be restored: view or saved data is missing.") % self.id)
 
         target_lang = self.lang or self.env.context.get('lang') or self.env.lang
-        self.view_id.sudo().with_context(lang=target_lang).write({'arch': self.saved_data})
+        self.view_id.sudo().with_context(
+            lang=target_lang,
+            skip_website_page_history=True,
+        ).write({'arch': self.saved_data})
 
         # Log the restore operation in history
         self.env['website.changes.saver'].sudo().create({

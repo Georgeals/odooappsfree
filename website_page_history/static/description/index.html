@@ -109,12 +109,15 @@ table.roles-table th {
         <ul>
             <li>
                 <strong>Automatic revision snapshots:</strong> Every save performed via the
-                Odoo Website Builder (<code>ir.ui.view.save</code>) automatically records a snapshot
-                of the view XML architecture along with the author, exact timestamp, and editing language.
+                Odoo Website Builder (<code>ir.ui.view.save</code>) or
+                <em>This page &rarr; HTML / CSS Editor</em> (<code>/website/save_xml</code>)
+                automatically records a snapshot of the view XML architecture along with the author,
+                exact timestamp, and editing language.
             </li>
             <li>
                 <strong>Initial baseline on installation:</strong> A <code>post_init_hook</code>
-                captures initial snapshots of all existing website pages right when the module is installed.
+                captures initial snapshots of all existing website pages across all active website
+                languages right when the module is installed.
             </li>
             <li>
                 <strong>Version History menu in Website Preview:</strong> Adds

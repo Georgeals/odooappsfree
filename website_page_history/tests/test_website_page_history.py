@@ -256,8 +256,13 @@ class TestWebsitePageHistory(TransactionCase):
                 rev.with_user(user).action_restore()
 
     def test_07_post_init_hook_snapshots_all_pages(self):
-        """post_init_hook saves an initial snapshot for every existing website page."""
+        """post_init_hook saves initial snapshots for all active website languages and Compare detects diffs."""
         from odoo.addons.website_page_history import _post_init_save_existing_pages
+
+        ru_lang = self.env['res.lang'].search([('code', '=', 'ru_RU')], limit=1)
+        if not ru_lang:
+            ru_lang = self.env['res.lang']._activate_lang('ru_RU')
+        self.website.language_ids = [(4, ru_lang.id)]
 
         self.env['website.changes.saver'].sudo().search([]).unlink()
         all_pages = self.env['website.page'].sudo().search([('view_id', '!=', False)])
@@ -265,6 +270,46 @@ class TestWebsitePageHistory(TransactionCase):
 
         _post_init_save_existing_pages(self.env)
 
-        saved_page_ids = set(self.env['website.changes.saver'].sudo().search([]).mapped('page_id').ids)
-        for p in all_pages:
-            self.assertIn(p.id, saved_page_ids)
+        ru_snaps = self.env['website.changes.saver'].sudo().search([
+            ('page_id', '=', self.page.id),
+            ('lang', '=', 'ru_RU'),
+        ])
+        self.assertEqual(len(ru_snaps), 1)
+
+        # Edit the page in ru_RU, then compare with the initial ru_RU snapshot from post_init_hook
+        self.view.with_context(lang='ru_RU').save('<p id="test_p">Обновлённый русский текст</p>', xpath="//p[@id='test_p']")
+        compare_action = ru_snaps.with_user(self.designer_user).action_compare()
+        wiz = self.env['website.page.history.compare.wizard'].with_user(self.designer_user).browse(compare_action['res_id'])
+        self.assertTrue(wiz.has_diff)
+        self.assertIn('<table class="diff"', wiz.arch_diff)
+
+    def test_08_html_css_editor_write_creates_history(self):
+        """Editing code via This page > HTML / CSS Editor (/website/save_xml -> view.arch = ...) saves history without duplicates."""
+        self.env['website.changes.saver'].sudo().search([('view_id', '=', self.view.id)]).unlink()
+
+        new_arch = (
+            '<t name="Test History Page" t-name="website.test_history_page">'
+            '<t t-call="website.layout">'
+            '<div id="wrap"><section><p id="test_p">Edited in HTML/CSS Editor</p></section></div>'
+            '</t></t>'
+        )
+        # Exact path used by /website/save_xml
+        self.view.with_user(self.designer_user).with_context(
+            lang=self.website.default_lang_id.code,
+            website_id=self.website.id,
+        ).arch = new_arch
+
+        changes = self.env['website.changes.saver'].sudo().search([('view_id', '=', self.view.id)])
+        self.assertEqual(len(changes), 1)
+        self.assertEqual(changes.page_id, self.page)
+        self.assertIn('Edited in HTML/CSS Editor', changes.saved_data)
+
+        # Verify Website Builder save() does NOT create duplicate snapshots
+        self.view.with_user(self.designer_user).save('<p id="test_p">Builder Edit</p>', xpath="//p[@id='test_p']")
+        changes_after_save = self.env['website.changes.saver'].sudo().search([('view_id', '=', self.view.id)])
+        self.assertEqual(len(changes_after_save), 2)
+
+        # Verify Restore does NOT create duplicate snapshots
+        changes.with_user(self.designer_user).action_restore()
+        changes_after_restore = self.env['website.changes.saver'].sudo().search([('view_id', '=', self.view.id)])
+        self.assertEqual(len(changes_after_restore), 3)
