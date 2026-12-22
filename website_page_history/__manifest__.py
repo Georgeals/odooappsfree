@@ -4,7 +4,7 @@
     'name': 'Website Page History',
     'summary': 'Save, compare and restore history of changes made through website editor',
     'category': 'Website',
-    'version': '19.0.1.1.1',
+    'version': '19.0.1.1.5',
     'author': 'ArtLine',
     'website': 'https://artline-erp.ru',
     'depends': [
