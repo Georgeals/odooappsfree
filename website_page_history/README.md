@@ -49,9 +49,9 @@
 | Редактирование `This page → Properties` | Нет | Нет | Да |
 | Просмотр `Version History`, `Compare` и `Restore` | Нет | Нет | Да |
 
-## Поддержка и авторы
+## Авторы
 
 - **Автор:** ArtLine ([https://artline-erp.ru/](https://artline-erp.ru/))
 - **Контрибьюторы:** ArtLine (`maksimov@artline-erp.ru`, `artem@artline-erp.ru`)
-- **Поддержка:** `info@artline-erp.ru`
+- **Помощь или дополнительные функции:** `info@artline-erp.ru`
 - **Лицензия:** LGPL-3
